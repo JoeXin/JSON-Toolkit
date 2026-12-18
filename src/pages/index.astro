@@ -1,11 +1,421 @@
+
 ---
-import Welcome from '../components/Welcome.astro';
 import Layout from '../layouts/Layout.astro';
 
-// Welcome to Astro! Wondering what to do next? Check out the Astro documentation at https://docs.astro.build
-// Don't want to use any of this? Delete everything in this file, the `assets`, `components`, and `layouts` directories, and start fresh.
+const tools = [
+  {
+    name: 'JSON Formatter',
+    description: 'Format and beautify JSON data with proper indentation.',
+    href: '/json-formatter',
+    status: 'Available',
+  },
+  {
+    name: 'JSON Validator',
+    description: 'Check whether your JSON is valid and find syntax errors.',
+    href: '/json-validator',
+    status: 'Available',
+  },
+  {
+    name: 'JSON Minifier',
+    description: 'Compress JSON by removing unnecessary whitespace.',
+    href: '/json-minifier',
+    status: 'Available',
+  },
+  {
+    name: 'JSON Diff',
+    description: 'Compare two JSON objects and highlight their differences.',
+    href: '/json-diff',
+    status: 'Available',
+  },
+  {
+    name: 'JSON to CSV',
+    description: 'Convert JSON arrays into CSV format.',
+    href: '/json-to-csv',
+    status: 'Available',
+  },
+  {
+    name: 'JSON to YAML',
+    description: 'Convert JSON data into readable YAML format.',
+    href: '/json-to-yaml',
+    status: 'Available',
+  },
+  {
+    name: 'JSON Tree Viewer',
+    description: 'Explore JSON data in an interactive tree view.',
+    href: '/json-tree-viewer',
+    status: 'Available',
+  },
+  {
+  name: 'JSON to TypeScript',
+  description: 'Generate TypeScript interfaces from JSON data.',
+  href: '/json-to-typescript',
+  status: 'Available',
+},
+{
+  name: 'JSON Escape / Unescape',
+  description: 'Escape and unescape JSON strings.',
+  href: '/json-escape',
+  status: 'Available',
+},
+];
 ---
 
 <Layout>
-	<Welcome />
+  <header class="header">
+    <a href="/" class="logo">
+      <span class="logo-icon">{'{}'}</span>
+      <span>JSON Toolkit</span>
+    </a>
+
+    <nav>
+      <a href="#tools">Tools</a>
+      <a href="#about">About</a>
+    </nav>
+  </header>
+
+  <main>
+    <section class="hero">
+      <div class="eyebrow">
+        FREE ONLINE JSON TOOLS
+      </div>
+
+      <h1>
+        JSON Tools for<br />
+        <span>Developers</span>
+      </h1>
+
+      <p class="hero-description">
+        Format, validate, minify and convert JSON data with ease.
+        Fast, simple and privacy-first. Your data stays in your browser.
+      </p>
+
+      <div class="hero-actions">
+        <a href="/json-formatter" class="primary-button">
+          Try JSON Formatter <span>→</span>
+        </a>
+        <a href="#tools" class="secondary-button">
+          Explore Tools
+        </a>
+      </div>
+
+      <div class="privacy-note">
+        <span class="privacy-dot"></span>
+        No uploads. No registration. 100% browser-based processing.
+      </div>
+    </section>
+
+    <section class="tools-section" id="tools">
+      <div class="section-heading">
+        <div>
+          <div class="section-label">OUR TOOLS</div>
+          <h2>JSON Developer Tools</h2>
+          <p>Everything you need to work with JSON data.</p>
+        </div>
+      </div>
+
+      <div class="tools-grid">
+        {tools.map((tool, index) => (
+          <a
+            href={tool.status === 'Available' ? tool.href : '#tools'}
+            class:list={['tool-card', { 'tool-disabled': tool.status !== 'Available' }]}
+          >
+            <div class="tool-card-top">
+              <span class="tool-number">{String(index + 1).padStart(2, '0')}</span>
+              <span class:list={['tool-status', { 'status-soon': tool.status !== 'Available' }]}>
+                {tool.status}
+              </span>
+            </div>
+
+            <h3>{tool.name}</h3>
+            <p>{tool.description}</p>
+
+            <span class="tool-arrow">→</span>
+          </a>
+        ))}
+      </div>
+    </section>
+
+    <section class="about-section" id="about">
+      <div class="section-label">WHY JSON TOOLKIT</div>
+      <h2>Simple tools. Private by design.</h2>
+      <p>
+        JSON Toolkit provides free online tools for developers.
+        Your JSON data is processed locally in your browser instead of
+        being uploaded to a remote server.
+      </p>
+    </section>
+  </main>
+
+  <footer>
+    <div class="footer-logo">{'{}'} JSON Toolkit</div>
+    <p>Free online JSON tools for developers.</p>
+    <span>© {new Date().getFullYear()} JSON Toolkit. All rights reserved.</span>
+  </footer>
 </Layout>
+
+<style>
+  .header {
+    height: 72px;
+    padding: 0 7%;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    border-bottom: 1px solid #edf0f4;
+  }
+
+  .logo {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    font-size: 19px;
+    font-weight: 750;
+  }
+
+  .logo-icon {
+    color: #2563eb;
+    font-size: 24px;
+    font-weight: 800;
+  }
+
+  nav {
+    display: flex;
+    gap: 32px;
+    color: #64748b;
+    font-size: 14px;
+  }
+
+  nav a:hover {
+    color: #2563eb;
+  }
+
+  .hero {
+    padding: 105px 20px 90px;
+    text-align: center;
+    background: linear-gradient(180deg, #f5f8ff 0%, #ffffff 100%);
+  }
+
+  .eyebrow,
+  .section-label {
+    color: #2563eb;
+    font-size: 12px;
+    font-weight: 750;
+    letter-spacing: 1.5px;
+  }
+
+  h1 {
+    margin: 24px 0 18px;
+    color: #172033;
+    font-size: clamp(42px, 6vw, 68px);
+    line-height: 1.13;
+    letter-spacing: -2.8px;
+  }
+
+  h1 span {
+    color: #2563eb;
+  }
+
+  .hero-description {
+    max-width: 620px;
+    margin: 0 auto;
+    color: #64748b;
+    font-size: 17px;
+    line-height: 1.8;
+  }
+
+  .hero-actions {
+    margin-top: 34px;
+    display: flex;
+    justify-content: center;
+    gap: 14px;
+    flex-wrap: wrap;
+  }
+
+  .primary-button,
+  .secondary-button {
+    padding: 14px 22px;
+    border-radius: 8px;
+    font-size: 14px;
+    font-weight: 650;
+  }
+
+  .primary-button {
+    color: white;
+    background: #2563eb;
+  }
+
+  .primary-button:hover {
+    background: #1d4ed8;
+  }
+
+  .primary-button span {
+    margin-left: 8px;
+  }
+
+  .secondary-button {
+    color: #334155;
+    background: white;
+    border: 1px solid #dce2eb;
+  }
+
+  .privacy-note {
+    margin-top: 28px;
+    color: #94a3b8;
+    font-size: 12px;
+  }
+
+  .privacy-dot {
+    display: inline-block;
+    width: 7px;
+    height: 7px;
+    margin-right: 7px;
+    border-radius: 50%;
+    background: #22c55e;
+  }
+
+  .tools-section {
+    max-width: 1120px;
+    margin: 0 auto;
+    padding: 80px 24px;
+  }
+
+  .section-heading {
+    margin-bottom: 32px;
+  }
+
+  h2 {
+    margin: 12px 0;
+    font-size: 32px;
+    letter-spacing: -1px;
+  }
+
+  .section-heading p,
+  .about-section p {
+    color: #64748b;
+    line-height: 1.7;
+  }
+
+  .tools-grid {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 20px;
+  }
+
+  .tool-card {
+    position: relative;
+    min-height: 190px;
+    padding: 24px;
+    border: 1px solid #e8edf3;
+    border-radius: 12px;
+    background: white;
+    transition: border-color 0.2s, transform 0.2s;
+  }
+
+  .tool-card:not(.tool-disabled):hover {
+    border-color: #93b4ff;
+    transform: translateY(-3px);
+  }
+
+  .tool-card-top {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+  }
+
+  .tool-number {
+    color: #94a3b8;
+    font-size: 12px;
+  }
+
+  .tool-status {
+    padding: 5px 9px;
+    border-radius: 20px;
+    color: #15803d;
+    background: #f0fdf4;
+    font-size: 11px;
+  }
+
+  .status-soon {
+    color: #64748b;
+    background: #f1f5f9;
+  }
+
+  .tool-card h3 {
+    margin: 24px 0 8px;
+    font-size: 18px;
+  }
+
+  .tool-card p {
+    margin: 0;
+    color: #64748b;
+    font-size: 13px;
+    line-height: 1.7;
+  }
+
+  .tool-arrow {
+    position: absolute;
+    right: 24px;
+    bottom: 20px;
+    color: #2563eb;
+  }
+
+  .tool-disabled {
+    background: #fafbfc;
+    cursor: default;
+  }
+
+  .about-section {
+    padding: 75px 24px;
+    text-align: center;
+    background: #f8fafc;
+  }
+
+  .about-section p {
+    max-width: 650px;
+    margin: 16px auto 0;
+  }
+
+  footer {
+    padding: 36px 20px;
+    text-align: center;
+    color: #94a3b8;
+    font-size: 12px;
+  }
+
+  .footer-logo {
+    color: #334155;
+    font-size: 16px;
+    font-weight: 750;
+  }
+
+  footer p {
+    margin: 10px 0;
+  }
+
+  @media (max-width: 760px) {
+    .header {
+      padding: 0 20px;
+    }
+
+    .tools-grid {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    .hero {
+      padding-top: 75px;
+    }
+  }
+
+  @media (max-width: 480px) {
+    .tools-grid {
+      grid-template-columns: 1fr;
+    }
+
+    h2 {
+      font-size: 27px;
+    }
+
+    nav {
+      gap: 18px;
+    }
+  }
+</style>

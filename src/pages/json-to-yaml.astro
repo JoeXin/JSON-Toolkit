@@ -1,0 +1,117 @@
+
+---
+import Layout from '../layouts/Layout.astro';
+import JsonToYaml from '../components/tools/JsonToYaml.vue';
+---
+
+<Layout
+  title="JSON to YAML Converter - Convert JSON Online for Free | JSON Toolkit"
+  description="Convert JSON to YAML online for free. Easily transform JSON objects and arrays into YAML format. Fast, secure and browser-based conversion."
+>
+  <main class="page-container">
+    <header class="page-header">
+      <a href="/" class="back-link">← JSON Toolkit</a>
+      <h1>JSON to YAML Converter</h1>
+      <p>
+        Convert JSON data into YAML format online. Transform objects,
+        arrays and nested data with one click.
+      </p>
+    </header>
+
+    <JsonToYaml client:load />
+
+    <section class="guide">
+      <h2>How to Convert JSON to YAML</h2>
+      <ol>
+        <li>Paste your JSON data into the input editor.</li>
+        <li>Click the Convert to YAML button.</li>
+        <li>Copy the YAML output or download it as a YAML file.</li>
+      </ol>
+
+      <h2>What Is YAML?</h2>
+      <p>
+        YAML is a human-readable data serialization format commonly used
+        for configuration files, application settings and data exchange.
+        It uses indentation to represent nested structures.
+      </p>
+
+      <h2>JSON to YAML Conversion</h2>
+      <p>
+        This tool converts JSON objects and arrays into YAML while
+        preserving nested structures, strings, numbers, boolean values
+        and null values.
+      </p>
+
+      <h2>Is My JSON Data Secure?</h2>
+      <p>
+        Yes. Conversion happens directly in your browser using JavaScript.
+        Your JSON data is not uploaded to our servers.
+      </p>
+    </section>
+  </main>
+</Layout>
+
+<style>
+  .page-container {
+    max-width: 1100px;
+    margin: 0 auto;
+    padding: 40px 24px 80px;
+  }
+
+  .page-header {
+    margin-bottom: 32px;
+  }
+
+  .back-link {
+    display: inline-block;
+    margin-bottom: 24px;
+    color: #2563eb;
+    font-size: 14px;
+  }
+
+  .page-header h1 {
+    margin: 0 0 12px;
+    font-size: 36px;
+    letter-spacing: -1px;
+  }
+
+  .page-header p {
+    max-width: 680px;
+    margin: 0;
+    color: #64748b;
+    font-size: 16px;
+    line-height: 1.7;
+  }
+
+  .guide {
+    max-width: 800px;
+    margin-top: 56px;
+    color: #475569;
+    line-height: 1.8;
+  }
+
+  .guide h2 {
+    margin: 32px 0 12px;
+    color: #172033;
+    font-size: 21px;
+  }
+
+  .guide p,
+  .guide ol {
+    font-size: 15px;
+  }
+
+  .guide ol {
+    padding-left: 22px;
+  }
+
+  @media (max-width: 768px) {
+    .page-container {
+      padding: 28px 16px 56px;
+    }
+
+    .page-header h1 {
+      font-size: 28px;
+    }
+  }
+</style>

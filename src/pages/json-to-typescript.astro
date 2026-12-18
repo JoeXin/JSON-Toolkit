@@ -1,0 +1,126 @@
+
+---
+import Layout from '../layouts/Layout.astro';
+import JsonToTypescript from '../components/tools/JsonToTypescript.vue';
+---
+
+<Layout
+  title="JSON to TypeScript Converter - Generate Interfaces Online | JSON Toolkit"
+  description="Convert JSON to TypeScript interfaces online for free. Automatically generate TypeScript types from JSON objects, nested objects and arrays."
+>
+  <main class="page-container">
+    <header class="page-header">
+      <a href="/" class="back-link">← JSON Toolkit</a>
+      <h1>JSON to TypeScript Converter</h1>
+      <p>
+        Generate TypeScript interfaces and types from JSON data.
+        Automatically detect strings, numbers, booleans, arrays and nested objects.
+      </p>
+    </header>
+
+    <JsonToTypescript client:load />
+
+    <section class="guide">
+      <h2>How to Convert JSON to TypeScript</h2>
+      <ol>
+        <li>Paste your JSON object into the input editor.</li>
+        <li>Enter a name for the root TypeScript interface.</li>
+        <li>Click Convert to TypeScript.</li>
+        <li>Copy the generated code or download the TypeScript file.</li>
+      </ol>
+
+      <h2>What Is a TypeScript Interface?</h2>
+      <p>
+        A TypeScript interface defines the structure of an object.
+        It describes property names and their data types, helping
+        developers write more reliable and maintainable applications.
+      </p>
+
+      <h2>Why Convert JSON to TypeScript?</h2>
+      <p>
+        Developers frequently receive JSON data from APIs.
+        Converting JSON into TypeScript interfaces makes it easier
+        to define API response types, improve code completion and
+        catch type errors during development.
+      </p>
+
+      <h2>Supported JSON Data Types</h2>
+      <p>
+        This converter recognizes strings, numbers, booleans, null values,
+        arrays and nested objects. Nested objects are converted into
+        separate TypeScript interfaces.
+      </p>
+
+      <h2>Is My JSON Data Secure?</h2>
+      <p>
+        Yes. All conversion happens directly in your browser.
+        Your JSON data is not uploaded to our servers.
+      </p>
+    </section>
+  </main>
+</Layout>
+
+<style>
+  .page-container {
+    max-width: 1100px;
+    margin: 0 auto;
+    padding: 40px 24px 80px;
+  }
+
+  .page-header {
+    margin-bottom: 32px;
+  }
+
+  .back-link {
+    display: inline-block;
+    margin-bottom: 24px;
+    color: #2563eb;
+    font-size: 14px;
+  }
+
+  .page-header h1 {
+    margin: 0 0 12px;
+    font-size: 36px;
+    letter-spacing: -1px;
+  }
+
+  .page-header p {
+    max-width: 680px;
+    margin: 0;
+    color: #64748b;
+    font-size: 16px;
+    line-height: 1.7;
+  }
+
+  .guide {
+    max-width: 800px;
+    margin-top: 56px;
+    color: #475569;
+    line-height: 1.8;
+  }
+
+  .guide h2 {
+    margin: 32px 0 12px;
+    color: #172033;
+    font-size: 21px;
+  }
+
+  .guide p,
+  .guide ol {
+    font-size: 15px;
+  }
+
+  .guide ol {
+    padding-left: 22px;
+  }
+
+  @media (max-width: 768px) {
+    .page-container {
+      padding: 28px 16px 56px;
+    }
+
+    .page-header h1 {
+      font-size: 28px;
+    }
+  }
+</style>

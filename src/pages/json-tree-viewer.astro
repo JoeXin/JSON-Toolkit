@@ -1,0 +1,119 @@
+
+---
+import Layout from '../layouts/Layout.astro';
+import JsonTreeViewer from '../components/tools/JsonTreeViewer.vue';
+---
+
+<Layout
+  title="JSON Tree Viewer - Visualize JSON Online for Free | JSON Toolkit"
+  description="View and explore JSON data in an interactive tree structure. Expand and collapse nested objects and arrays with this free online JSON tree viewer."
+>
+  <main class="page-container">
+    <header class="page-header">
+      <a href="/" class="back-link">← JSON Toolkit</a>
+      <h1>JSON Tree Viewer</h1>
+      <p>
+        Visualize JSON data in an interactive tree structure.
+        Easily explore nested objects, arrays and values.
+      </p>
+    </header>
+
+    <JsonTreeViewer client:load />
+
+    <section class="guide">
+      <h2>How to Use the JSON Tree Viewer</h2>
+      <ol>
+        <li>Paste your JSON data into the input editor.</li>
+        <li>Click View JSON Tree to parse your data.</li>
+        <li>Expand or collapse nodes to explore nested structures.</li>
+        <li>Use Expand All or Collapse All to control the tree.</li>
+        <li>Copy the original JSON when needed.</li>
+      </ol>
+
+      <h2>What Is a JSON Tree Viewer?</h2>
+      <p>
+        A JSON Tree Viewer displays JSON data as a hierarchical structure.
+        Objects and arrays appear as expandable nodes, making complex
+        nested data easier to navigate and understand.
+      </p>
+
+      <h2>Why Use a Tree View?</h2>
+      <p>
+        When working with large JSON responses, reading raw JSON can be
+        difficult. A tree view helps developers inspect nested properties,
+        identify data types and understand relationships between values.
+      </p>
+
+      <h2>Is My JSON Data Secure?</h2>
+      <p>
+        Yes. JSON parsing and tree rendering happen directly in your
+        browser. Your data is not uploaded to our servers.
+      </p>
+    </section>
+  </main>
+</Layout>
+
+<style>
+  .page-container {
+    max-width: 1100px;
+    margin: 0 auto;
+    padding: 40px 24px 80px;
+  }
+
+  .page-header {
+    margin-bottom: 32px;
+  }
+
+  .back-link {
+    display: inline-block;
+    margin-bottom: 24px;
+    color: #2563eb;
+    font-size: 14px;
+  }
+
+  .page-header h1 {
+    margin: 0 0 12px;
+    font-size: 36px;
+    letter-spacing: -1px;
+  }
+
+  .page-header p {
+    max-width: 680px;
+    margin: 0;
+    color: #64748b;
+    font-size: 16px;
+    line-height: 1.7;
+  }
+
+  .guide {
+    max-width: 800px;
+    margin-top: 56px;
+    color: #475569;
+    line-height: 1.8;
+  }
+
+  .guide h2 {
+    margin: 32px 0 12px;
+    color: #172033;
+    font-size: 21px;
+  }
+
+  .guide p,
+  .guide ol {
+    font-size: 15px;
+  }
+
+  .guide ol {
+    padding-left: 22px;
+  }
+
+  @media (max-width: 768px) {
+    .page-container {
+      padding: 28px 16px 56px;
+    }
+
+    .page-header h1 {
+      font-size: 28px;
+    }
+  }
+</style>

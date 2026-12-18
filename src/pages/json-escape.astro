@@ -1,0 +1,134 @@
+
+---
+import Layout from '../layouts/Layout.astro';
+import JsonEscape from '../components/tools/JsonEscape.vue';
+---
+
+<Layout
+  title="JSON Escape and Unescape Online - Free JSON String Encoder | JSON Toolkit"
+  description="Escape and unescape JSON strings online for free. Encode quotes, backslashes and special characters or restore escaped JSON data directly in your browser."
+>
+  <main class="page-container">
+    <header class="page-header">
+      <a href="/" class="back-link">← JSON Toolkit</a>
+      <h1>JSON Escape / Unescape</h1>
+      <p>
+        Escape JSON strings or unescape encoded JSON data.
+        Handle quotes, backslashes, line breaks and special characters instantly.
+      </p>
+    </header>
+
+    <JsonEscape client:load />
+
+    <section class="guide">
+      <h2>How to Escape JSON</h2>
+      <ol>
+        <li>Paste valid JSON data into the input editor.</li>
+        <li>Click Escape JSON.</li>
+        <li>Copy or download the escaped JSON string.</li>
+      </ol>
+
+      <h2>How to Unescape JSON</h2>
+      <ol>
+        <li>Paste a JSON-encoded string into the input editor.</li>
+        <li>Click Unescape JSON.</li>
+        <li>View the restored JSON data and copy the result.</li>
+      </ol>
+
+      <h2>What Is JSON Escaping?</h2>
+      <p>
+        JSON escaping converts special characters into valid escaped
+        representations. For example, quotation marks, backslashes
+        and line breaks need escaping when included inside JSON strings.
+      </p>
+
+      <h2>Common JSON Escape Sequences</h2>
+      <ul>
+        <li><code>\"</code> represents a quotation mark.</li>
+        <li><code>\\</code> represents a backslash.</li>
+        <li><code>\n</code> represents a line break.</li>
+        <li><code>\t</code> represents a tab character.</li>
+      </ul>
+
+      <h2>Is My Data Secure?</h2>
+      <p>
+        Yes. All JSON escaping and unescaping happens locally in your
+        browser. Your data is never uploaded to our servers.
+      </p>
+    </section>
+  </main>
+</Layout>
+
+<style>
+  .page-container {
+    max-width: 1100px;
+    margin: 0 auto;
+    padding: 40px 24px 80px;
+  }
+
+  .page-header {
+    margin-bottom: 32px;
+  }
+
+  .back-link {
+    display: inline-block;
+    margin-bottom: 24px;
+    color: #2563eb;
+    font-size: 14px;
+  }
+
+  .page-header h1 {
+    margin: 0 0 12px;
+    font-size: 36px;
+    letter-spacing: -1px;
+  }
+
+  .page-header p {
+    max-width: 680px;
+    margin: 0;
+    color: #64748b;
+    font-size: 16px;
+    line-height: 1.7;
+  }
+
+  .guide {
+    max-width: 800px;
+    margin-top: 56px;
+    color: #475569;
+    line-height: 1.8;
+  }
+
+  .guide h2 {
+    margin: 32px 0 12px;
+    color: #172033;
+    font-size: 21px;
+  }
+
+  .guide p,
+  .guide ol,
+  .guide ul {
+    font-size: 15px;
+  }
+
+  .guide ol,
+  .guide ul {
+    padding-left: 22px;
+  }
+
+  .guide code {
+    padding: 2px 5px;
+    border-radius: 4px;
+    background: #f1f5f9;
+    font-family: monospace;
+  }
+
+  @media (max-width: 768px) {
+    .page-container {
+      padding: 28px 16px 56px;
+    }
+
+    .page-header h1 {
+      font-size: 28px;
+    }
+  }
+</style>

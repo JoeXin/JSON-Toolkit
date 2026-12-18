@@ -1,0 +1,132 @@
+
+---
+import Layout from '../layouts/Layout.astro';
+import JsonDiff from '../components/tools/JsonDiff.vue';
+---
+
+<Layout
+  title="JSON Diff - Compare Two JSON Files Online | JSON Toolkit"
+  description="Compare two JSON objects online for free. Find added, removed and changed values with a clear JSON diff viewer. Private browser-based comparison."
+>
+  <main class="page">
+    <header class="page-header">
+      <a href="/" class="back-link">← JSON Toolkit</a>
+      <div class="label">FREE ONLINE DEVELOPER TOOL</div>
+      <h1>JSON Diff</h1>
+      <p>
+        Compare two JSON documents and find exactly what changed.
+        Identify added, removed and modified values.
+      </p>
+    </header>
+
+    <section class="tool-container">
+      <JsonDiff client:load />
+    </section>
+
+    <section class="guide">
+      <h2>What is a JSON Diff Tool?</h2>
+      <p>
+        A JSON Diff tool compares two JSON documents and identifies
+        differences between their values. It is useful for comparing
+        API responses, configuration files and data versions.
+      </p>
+
+      <h2>How to compare JSON</h2>
+      <ol>
+        <li>Paste the original JSON into the left editor.</li>
+        <li>Paste the updated JSON into the right editor.</li>
+        <li>Click Compare JSON.</li>
+        <li>Review added, removed and changed values.</li>
+      </ol>
+
+      <h2>Is my JSON data uploaded?</h2>
+      <p>
+        No. JSON comparison runs directly in your browser.
+        Your JSON data is not uploaded to our server.
+      </p>
+    </section>
+  </main>
+</Layout>
+
+<style>
+  .page {
+    max-width: 1100px;
+    margin: 0 auto;
+    padding: 48px 24px 80px;
+  }
+
+  .page-header {
+    margin-bottom: 36px;
+  }
+
+  .back-link {
+    display: inline-block;
+    margin-bottom: 36px;
+    color: #64748b;
+    font-size: 13px;
+  }
+
+  .back-link:hover {
+    color: #2563eb;
+  }
+
+  .label {
+    color: #2563eb;
+    font-size: 11px;
+    font-weight: 750;
+    letter-spacing: 1.5px;
+  }
+
+  h1 {
+    margin: 14px 0;
+    font-size: 42px;
+    letter-spacing: -1.5px;
+  }
+
+  .page-header p {
+    color: #64748b;
+    line-height: 1.7;
+  }
+
+  .tool-container {
+    padding: 24px;
+    border: 1px solid #e8edf3;
+    border-radius: 12px;
+    background: white;
+    box-shadow: 0 4px 20px #0f172a08;
+  }
+
+  .guide {
+    margin-top: 65px;
+  }
+
+  .guide h2 {
+    margin: 32px 0 12px;
+    font-size: 21px;
+  }
+
+  .guide p,
+  .guide li {
+    color: #64748b;
+    font-size: 14px;
+    line-height: 1.9;
+  }
+
+  .guide ol {
+    padding-left: 22px;
+  }
+
+  @media (max-width: 600px) {
+    .page {
+      padding: 28px 16px 60px;
+    }
+
+    h1 {
+      font-size: 34px;
+    }
+
+    .tool-container {
+      padding: 14px;
+    }
+  }
+</style>
